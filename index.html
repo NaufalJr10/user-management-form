@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>User Form</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg1: #74ebd5;
+        --bg2: #ACB6E5;
+        --accent: #007bff;
+        --accent-2: #00c6ff;
+        --card: #ffffff;
+        --muted: #6b7280;
+        --danger: #dc3545;
+        --glass: rgba(255, 255, 255, 0.92);
+        --radius: 12px;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        height: 100%;
+        margin: 0;
+        font-family: 'Poppins', "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      }
+      .wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .card {
+        width: 100%;
+        max-width: 960px;
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: 0 16px 48px rgba(2,6,23,0.14);
+        overflow: hidden;
+        animation: slideIn 0.6s ease-out;
+      }
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      header {
+        background: linear-gradient(180deg, var(--glass), transparent);
+        padding: 20px 16px;
+        text-align: center;
+        border-bottom: 1px solid #e6eef9;
+      }
+      header h1 {
+        margin: 0;
+        color: var(--accent);
+        font-size: 28px;
+        font-weight: 600;
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+        padding: 20px 16px;
+        flex-wrap: wrap;
+        align-items: center;
+        background: #fbfdff;
+      }
+      .controls input[type="search"],
+      .controls select {
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #e6eef9;
+        font-size: 15px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+      .controls input[type="search"]:focus,
+      .controls select:focus {
+        border-color: var(--accent);
+        outline: none;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+      }
+      .controls input[type="search"] { flex: 1; }
+      .buttons {
+        display: flex;
+        gap: 10px;
+        margin-left: auto;
+      }
+      .btn {
+        padding: 12px 18px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 15px;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      .primary {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #fff;
+      }
+      .danger {
+        background: linear-gradient(90deg, #ff6b6b, #ff8f8f);
+        color: #fff;
+      }
+      .ghost {
+        background: transparent;
+        border: 1px solid rgba(0,0,0,0.12);
+        color: #222;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        padding: 20px 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th, td {
+        padding: 14px 12px;
+        text-align: left;
+        border-bottom: 1px solid #f1f6fb;
+        font-size: 15px;
+        transition: background 0.3s;
+      }
+      th {
+        background: #fbfdff;
+        color: var(--accent);
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      tr:hover td { background: rgba(0,123,255,0.05); }
+      .actions {
+        text-align: right;
+        min-width: 180px;
+      }
+      .small {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--accent);
+        background: #fff;
+        color: var(--accent);
+        cursor: pointer;
+        margin-left: 4px;
+        font-size: 14px;
+        transition: background 0.3s, color 0.3s;
+      }
+      .small:hover { background: var(--accent); color: #fff; }
+      .small.warn {
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .small.warn:hover { background: var(--danger); color: #fff; }
+      .empty {
+        padding: 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      /* Modal */
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(2,6,23,0.45);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        animation: fadeIn 0.4s;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .modal {
+        background: linear-gradient(180deg, #fff, #fbfbff);
+        padding: 30px;
+        border-radius: var(--radius);
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 24px 64px rgba(2,6,23,0.25);
+        position: relative;
+        animation: slideUp 0.35s;
+      }
+      @keyframes slideUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      .close {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        background: transparent;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: #888;
+        transition: color 0.3s;
+      }
+      .close:hover { color: var(--accent); }
+      .modal h3 {
+        margin: 0 0 20px;
+        text-align: center;
+        color: var(--accent);
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .modal form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .modal label {
+        font-weight: 600;
+        color: var(--accent);
+        font-size: 15px;
+      }
+      .modal input {
+        padding: 12px 14px;
+        border-radius: 6px;
+        border: 1px solid #eef6ff;
+        background: #fbfdff;
+        font-size: 15px;
+        transition: border-color 0.3s;
+      }
+      .modal input:focus {
+        border-color: var(--accent);
+        outline: none;
+      }
+      .modal .save {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .modal .save:hover { transform: scale(1.03); }
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        z-index: 1100;
+        opacity: 0;
+        animation: toastIn 0.4s forwards;
+      }
+      @keyframes toastIn {
+        from { opacity: 0; transform: translate(-50%, 15px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+      }
+      .import-row { display: flex; gap: 12px; align-items: center; }
+      .file-name { font-size: 14px; color: var(--muted); }
+      footer {
+        text-align: center;
+        color: #444;
+        font-size: 14px;
+        padding: 20px 16px;
+        border-top: 1px solid #e6eef9;
+      }
+      @media (max-width: 600px) {
+        .actions { min-width: 140px; }
+        .buttons { flex-direction: column; width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card" role="main">
+        <header>
+          <h1>User Management</h1>
+        </header>
+
+        <section class="controls" aria-label="controls">
+          <input id="search" type="search" placeholder="Search by name or email" />
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="gmail">Gmail</option>
+            <option value="yahoo">Yahoo</option>
+            <option value="other">Other</option>
+          </select>
+          <div class="buttons">
+            <button id="btnAdd" class="btn primary">Add User</button>
+            <button id="btnBulk" class="btn danger">Delete Selected</button>
+            <button id="btnExport" class="btn ghost">Export CSV</button>
+          </div>
+        </section>
+
+        <section class="controls" style="justify-content: space-between; padding: 0 16px 20px">
+          <div class="import-row">
+            <input id="importFile" type="file" accept=".csv,text/csv" style="display:none" />
+            <button id="btnImport" class="btn ghost">Import CSV</button>
+            <span id="importName" class="file-name"></span>
+          </div>
+          <div style="font-size:14px; color:#666;">Data stored in localStorage</div>
+        </section>
+
+        <div class="table-wrap">
+          <table id="table" aria-live="polite">
+            <thead>
+              <tr>
+                <th style="width:40px"><input id="selectAll" type="checkbox" aria-label="Select all" /></th>
+                <th>Name</th>
+                <th>Email</th>
+                <th style="width:180px; text-align:right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tbody">
+              <tr><td colspan="4" class="empty">No users found. Add a user or import CSV.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer>Built with HTML, CSS & JavaScript</footer>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-bg" id="modalBg" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="close" id="closeModal" aria-label="Close">✕</button>
+        <h3 id="modalTitle">Add User</h3>
+        <form id="modalForm">
+          <label for="name">Name</label>
+          <input id="name" required placeholder="Enter name" />
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="Enter email" />
+          <button type="submit" class="save">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" style="display:none"></div>
+
+    <script>
+      (function(){
+        const STORAGE_KEY = 'users_v1';
+        const tbody = document.getElementById('tbody');
+        const selectAll = document.getElementById('selectAll');
+        const searchEl = document.getElementById('search');
+        const filterEl = document.getElementById('filter');
+        const btnAdd = document.getElementById('btnAdd');
+        const btnBulk = document.getElementById('btnBulk');
+        const btnExport = document.getElementById('btnExport');
+        const btnImport = document.getElementById('btnImport');
+        const importFile = document.getElementById('importFile');
+        const importName = document.getElementById('importName');
+        const modalBg = document.getElementById('modalBg');
+        const modalForm = document.getElementById('modalForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const closeModal = document.getElementById('closeModal');
+        const toast = document.getElementById('toast');
+
+        let users = loadUsers();
+        let editId = null;
+        
+        function loadUsers(){
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+          } catch(e) {
+            return [];
+          }
+        }
+        function saveUsers(){
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(users)); } catch(e){}
+        }
+        function idGen(){
+          return Date.now().toString(36) + '-' + Math.floor(Math.random()*9000+1000);
+        }
+        function escapeHtml(s){
+          return String(s||'').replace(/[&<>"']/g, c =>
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+          );
+        }
+        function render(){
+          const query = searchEl.value.trim().toLowerCase();
+          const filter = filterEl.value;
+          let list = users.slice();
+          if(query) {
+            list = list.filter(u =>
+              u.Name.toLowerCase().includes(query) || u.Email.toLowerCase().includes(query)
+            );
+          }
+          if(filter === 'gmail') list = list.filter(u => u.Email.toLowerCase().endsWith('@gmail.com'));
+          if(filter === 'yahoo') list = list.filter(u => u.Email.toLowerCase().endsWith('@yahoo.com'));
+          if(filter === 'other') list = list.filter(u =>
+            !u.Email.toLowerCase().endsWith('@gmail.com') && !u.Email.toLowerCase().endsWith('@yahoo.com')
+          );
+          
+          tbody.innerHTML = '';
+          if(list.length === 0){
+            tbody.innerHTML = '<tr><td colspan="4" class="empty">No users match current filters.</td></tr>';
+            selectAll.checked = false;
+            return;
+          }
+          
+          list.forEach(u => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><input type="checkbox" class="row" data-id="${u.id}" /></td>
+              <td>${escapeHtml(u.Name)}</td>
+              <td>${escapeHtml(u.Email)}</td>
+              <td class="actions">
+                <button class="small" data-id="${u.id}" onclick="editUser('${u.id}')">Edit</button>
+                <button class="small warn" data-id="${u.id}" onclick="deleteUser('${u.id}')">Delete</button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+          updateSelectAll();
+        }
+        function updateSelectAll(){
+          const checkboxes = document.querySelectorAll('.row');
+          if(checkboxes.length === 0) { selectAll.checked = false; return; }
+          selectAll.checked = Array.from(checkboxes).every(cb => cb.checked);
+        }
+        
+        // Modal functions
+        function openModal(isEdit=false, user = {}){
+          modalBg.style.display = 'flex';
+          document.getElementById('modalTitle').textContent = isEdit ? 'Edit User' : 'Add User';
+          nameInput.value = user.Name || '';
+          emailInput.value = user.Email || '';
+          editId = isEdit ? user.id : null;
+          setTimeout(() => { nameInput.focus(); }, 50);
+        }
+        function closeModalFn(){
+          modalBg.style.display = 'none';
+          modalForm.reset();
+          editId = null;
+        }
+        
+        modalForm.addEventListener('submit', function(e){
+          e.preventDefault();
+          const nameVal = nameInput.value.trim();
+          const emailVal = emailInput.value.trim();
+          if(!nameVal || !emailVal) { showToast('Name and email required'); return; }
+          if(!emailVal.includes('@')) { showToast('Please enter a valid email'); return; }
+          if(editId){
+            users = users.map(u => u.id === editId ? { ...u, Name: nameVal, Email: emailVal } : u);
+            showToast('User updated');
+          } else {
+            if(users.some(u => u.Email.toLowerCase() === emailVal.toLowerCase())){
+              showToast('Email already exists');
+              return;
+            }
+            users.push({ id: idGen(), Name: nameVal, Email: emailVal });
+            showToast('User added');
+          }
+          saveUsers();
+          render();
+          closeModalFn();
+        });
+        closeModal.addEventListener('click', closeModalFn);
+        modalBg.addEventListener('click', (e) => { if(e.target === modalBg) closeModalFn(); });
+        
+        // Global functions for inline onclick handlers
+        window.editUser = function(id){
+          const user = users.find(u => u.id === id);
+          if(user) openModal(true, user);
+        }
+        window.deleteUser = function(id){
+          if(confirm('Delete this user?')){
+            users = users.filter(u => u.id !== id);
+            saveUsers();
+            render();
+            showToast('User deleted');
+          }
+        }
+        
+        // Bulk delete
+        btnBulk.addEventListener('click', function(){
+          const ids = Array.from(document.querySelectorAll('.row'))
+                         .filter(cb => cb.checked)
+                         .map(cb => cb.getAttribute('data-id'));
+          if(ids.length === 0) { showToast('No users selected'); return; }
+          if(confirm(`Delete ${ids.length} users?`)){
+            users = users.filter(u => !ids.includes(u.id));
+            saveUsers();
+            render();
+            showToast('Selected users deleted');
+          }
+        });
+        
+        // Export CSV
+        btnExport.addEventListener('click', function(){
+          if(users.length === 0){ showToast('No users to export'); return; }
+          let csv = 'Name,Email\n' + users.map(u => `${u.Name},${u.Email}`).join('\n');
+          const blob = new Blob([csv], { type: 'text/csv' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'user_data.csv';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+        
+        // Import CSV
+        btnImport.addEventListener('click', () => importFile.click());
+        importFile.addEventListener('change', async function(e){
+          const file = e.target.files[0];
+          if(!file) return;
+          importName.textContent = file.name;
+          try {
+            const text = await file.text();
+            const parsed = parseCSV(text);
+            if(parsed.length === 0){ showToast('No valid rows found'); e.target.value=''; return; }
+            const existing = new Set(users.map(u => u.Email.toLowerCase()));
+            let newCount = 0;
+            parsed.forEach(row => {
+              if(row.Email && row.Email.includes('@') && !existing.has(row.Email.toLowerCase())){
+                users.push({ id: idGen(), Name: row.Name || row.Email, Email: row.Email });
+                existing.add(row.Email.toLowerCase());
+                newCount++;
+              }
+            });
+            if(newCount > 0) { saveUsers(); render(); showToast(`${newCount} users imported`); }
+            else { showToast('No new users to import'); }
+          } catch(err){
+            console.error(err);
+            showToast('Import failed');
+          } finally {
+            e.target.value = '';
+          }
+        });
+        
+        // Simple CSV parser (expects header row "Name,Email" or 2 columns)
+        function parseCSV(text){
+          const lines = text.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
+          if(lines.length === 0) return [];
+          const rows = lines.map(line => splitCsvLine(line));
+          let start = 0;
+          const header = rows[0].map(c => c.toLowerCase());
+          if(header.includes('name') && header.includes('email')) start = 1;
+          const out = [];
+          for(let i = start; i < rows.length; i++){
+            const r = rows[i];
+            if(r.length < 2) continue;
+            out.push({ Name: r[0].trim(), Email: r[1].trim() });
+          }
+          return out;
+        }
+        function splitCsvLine(line){
+          const result = [];
+          let cur = '', inQuotes = false;
+          for(let ch of line){
+            if(ch === '"') { inQuotes = !inQuotes; continue; }
+            if(ch === ',' && !inQuotes){ result.push(cur); cur = ''; continue; }
+            cur += ch;
+          }
+          result.push(cur);
+          return result;
+        }
+        
+        // Update select all checkbox
+        selectAll.addEventListener('change', function(){
+          const checkboxes = document.querySelectorAll('.row');
+          checkboxes.forEach(cb => cb.checked = selectAll.checked);
+        });
+        tbody.addEventListener('change', function(e){
+          if(e.target.classList.contains('row')) updateSelectAll();
+        });
+
+        // Search and Filter
+        searchEl.addEventListener('input', render);
+        filterEl.addEventListener('change', render);
+
+        function showToast(msg){
+          toast.textContent = msg;
+          toast.style.display = 'block';
+          clearTimeout(toast._timer);
+          toast._timer = setTimeout(() => { toast.style.display = 'none'; }, 2000);
+        }
+        
+        // Initial render
+        render();
+        
+        // Attach click event on btnAdd after DOM is loaded
+        document.addEventListener('DOMContentLoaded', ()=>{
+          btnAdd.addEventListener('click', () => {
+            openModal(false);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
